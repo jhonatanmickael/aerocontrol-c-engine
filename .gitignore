@@ -1,0 +1,38 @@
+# brief: Ficheiro de Configuração do Git
+# file: .gitignore
+# Author: Jhonatan Mickael
+# Date: 2026
+
+# Executável do projeto e binários genéricos
+
+aerocontrol
+aerocontrol.exe
+*.exe
+*.out
+*.app
+*.bin
+*.o
+*.obj
+*.so
+*.dylib
+*.a
+obj/
+bin/
+build/
+
+# DOCUMENTAÇÃO GERADA (DOXYGEN)
+
+doc/
+Doxyfile.bak
+
+# CONFIGURAÇÕES DE IDES E EDITORES DE CÓDIGO
+
+*.depend
+*.layout
+*.cbp.user
+.vscode/
+.idea/
+cmake-build-*/
+*.swp
+*~
+.DS_Store
