@@ -20,6 +20,7 @@ OBJS = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
 # Nome do Executável Final
 TARGET = aerocontrol
+TEST_TARGET = $(OBJ_DIR)/test_fila
 
 # Regra Padrão
 all: $(TARGET)
@@ -29,15 +30,21 @@ $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET)
 
 # Compilação dos Arquivos Objeto (.o)
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(INC_DIR)/aerocontrol.h | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Criação do Diretório de Objetos Temporários
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
+$(TEST_TARGET): tests/test_fila.c $(SRC_DIR)/fila.c $(INC_DIR)/aerocontrol.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) tests/test_fila.c $(SRC_DIR)/fila.c -o $(TEST_TARGET)
+
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
 # Limpeza dos Arquivos Compilados
 clean:
 	rm -rf $(OBJ_DIR) $(TARGET)
 
-.PHONY: all clean
+.PHONY: all test clean
