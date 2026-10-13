@@ -13,6 +13,8 @@
 #include <limits.h>
 #include <math.h>
 
+#define CLEAR "\033[H\033[J"
+
 /* Le uma linha inteira e rejeita entradas vazias ou maiores que o campo. */
 static int lerTexto(const char *mensagem, char *destino, size_t capacidade) {
     int caractere;
@@ -84,7 +86,8 @@ static void cadastrarVoo(TabelaHash *hash) {
 }
 
 void exibirMenu(void) {
-    printf("\n====================================================\n");
+    printf(CLEAR);
+    printf("====================================================\n");
     printf("        AEROCONTROL C-ENGINE - TORRE DE CONTROLE   \n");
     printf("====================================================\n");
     printf("1. Consultar Voo (Tabela Hash)\n");
@@ -121,27 +124,10 @@ int main(void)
     for (size_t i = 0; i < sizeof voos / sizeof voos[0]; i++) {
         inserirHash(&hash, voos[i]);
     }
-    printf("Colisao de teste: LA3042 e AD2020 no indice %d.\n", funcaoHash("LA3042"));
 
-    if (enfileirarPouso(&fila, "LA3042")) {
-        printf("Voo LA3042 entrou na fila.\n");
-    } else {
-        printf("Nao foi possivel enfileirar LA3042.\n");
-    }
-
-    if (enfileirarPouso(&fila, "AD2020")) {
-        printf("Voo AD2020 entrou na fila.\n");
-    } else {
-        printf("Nao foi possivel enfileirar AD2020.\n");
-    }
-
-    if (enfileirarPouso(&fila, "G31234")) {
-        printf("Voo G31234 entrou na fila.\n");
-    } else {
-        printf("Nao foi possivel enfileirar G31234.\n");
-    }
-
-    printf("Voos na fila: %d\n", fila.quantidade);
+    enfileirarPouso(&fila, "LA3042");
+    enfileirarPouso(&fila, "AD2020");
+    enfileirarPouso(&fila, "G31234");
 
     /* Repete o menu; cada case trata uma das escolhas. */
     do {
@@ -217,6 +203,12 @@ int main(void)
             default:
                 printf("Opcao invalida. Escolha de 0 a 6.\n");
         }
+
+        if (opcao != 0) {
+            printf("\nPressione ENTER para continuar...");
+            getchar();
+        }
+
     } while (!feof(stdin) && !ferror(stdin) && opcao != 0);
 
     liberarHash(&hash);
